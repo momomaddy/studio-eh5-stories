@@ -8,8 +8,7 @@ async function loadPublishedArticles() {
   try {
     const res = await fetch(endpoint, {
       headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        apikey: SUPABASE_PUBLISHABLE_KEY
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
