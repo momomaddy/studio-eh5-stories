@@ -1,7 +1,11 @@
-const mockFeed = [
-  { title: "Silk Road Caravanserais", slug: "silk-road-caravanserais", status: "published", updated_at: "2026-11-01" },
-  { title: "Notes on Dardic Phonology", slug: "dardic-phonology", status: "published", updated_at: "2026-11-05" }
-];
+const { SUPBASE_URL, SUPABASE_PUBLISHABLE_KEY } = window.APP_CONFIG || {};
+const url = '${SUPBASE_URL}/rest/v1/articles?select=id,title,slug,status,updated_at&status=eq.published&order=updated_at.desc&limit=20';
+renderFeed(await.res.json());
+const res = await fetch(url, {
+  headers:{
+    apikey: SUPABASE_PUBLISHABLE_KEY
+  }
+});
 
 function renderFeed(rows) {
   const el = document.getElementById("article-feed");
