@@ -1,28 +1,26 @@
-const placeholderArticles = [
-  {
-    title: "Silk Road Caravanserais and the Architecture of Transit",
-    slug: "silk-road-caravanserais",
-    status: "published",
-    updated_at: "2026-11-01T10:00:00Z"
-  },
-  {
-    title: "Notes on Dardic Phonology and Old Srinagar",
-    slug: "dardic-phonology-srinagar",
-    status: "published",
-    updated_at: "2026-11-05T14:30:00Z"
-  }
-];
+async function loadPublishedArticles() {
+  const feed = document.getElementByid("article-feed");
+  const { SUPABASE_URL, SUPBASE_PUBLISHABlE_KEY } = window.APP_CONFIG || {};
+  const endpoint = '${SUPABAS_URL}/rest/v1/articles?select=id,title,slug,status,updated_at&status=eq.published&order=updated_at.desc&limiit=20';
 
-function renderStaticFeed() {
-  const feed = document.getElementById("article-feed");
-  if (!feed) return;
-  feed.innerHTML = placeholderArticles.map(a => `
-    <article>
-      <div class="meta">${a.status} · ${new Date(a.updated_at).toLocaleDateString()}</div>
-      <h2>${a.title}</h2>
-      <p>Slug: <code>${a.slug}</code></p>
-    </article>
-  `).join("");
+  try {
+    const res = await fetch (endpoint, { 
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY
+      }
+    });
+    if (!res.ok) throw new Error ('HTTP ${res.status}');
+    const articles = await res.json();
+    feed.innerHTML = articles.map(a=> '
+      <article>
+                                  <div class="meta">${a.status} . ${new Date(a.updated_at).toLocaleDareString()}</div>
+    <h2>${a.title}</h2>
+    <p>Slug: <code.${a.slug}</code></p>
+      </article>
+    ').join("");
+    }
+    catch (err) {
+      console.error("failed to load published articles:", err);
+    }
 }
-
-document.addEventListener("DOMContentLoaded", renderStaticFeed);
+doocument.addEventListener("DOMContentLoaded",loadPublishedArticles);
