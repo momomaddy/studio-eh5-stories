@@ -1,20 +1,15 @@
-const { SUPBASE_URL, SUPABASE_PUBLISHABLE_KEY } = window.APP_CONFIG || {};
-const url = '${SUPBASE_URL}/rest/v1/articles?select=id,title,slug,status,updated_at&status=eq.published&order=updated_at.desc&limit=20';
-renderFeed(await.res.json());
-const res = await fetch(url, {
-  headers:{
-    apikey: SUPABASE_PUBLISHABLE_KEY
-  }
-});
+const mockFeed = [
+  { id: 1, title: "Draft: Silk Road Caravanserai Notes", status: "draft", updated_at: "2026-11-28" },
+  { id: 2, title: "The Dardic Roots of Koshur", status: "published", updated_at: "2026-11-25" },
+  { id: 3, title: "Winter Evenings in Khanqah Mohalla", status: "published", updated_at: "2026-11-20" },
+  { id: 4, title: "Unpublished Essay: Old Towner Dispatches", status: "in_review", updated_at: "2026-11-18" }
+];
 
-function renderFeed(rows) {
-  const el = document.getElementById("article-feed");
-  if (!el) return;
-  el.innerHTML = rows.map(r => `<article><h2>${r.title}</h2><p>${r.status} · ${r.slug}</p></article>`).join("");
+function renderArticles() {
+  const container = document.getElementById("feed-container");
+  if (!container) return;
+  container.innerHTML = mockFeed
+    .map(item => `<article class="dispatch-card"><span class="badge">${item.status}</span><h3>${item.title}</h3><small>${item.updated_at}</small></article>`)
+    .join("");
 }
-
-async function init() {
-  renderFeed(mockFeed);
-}
-
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded", renderArticles);
