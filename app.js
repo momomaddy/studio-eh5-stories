@@ -1,9 +1,7 @@
-const mockFeed = [
-  { id: 1, title: "Draft: Silk Road Caravanserai Notes", status: "draft", updated_at: "2026-11-28" },
-  { id: 2, title: "The Dardic Roots of Koshur", status: "published", updated_at: "2026-11-25" },
-  { id: 3, title: "Winter Evenings in Khanqah Mohalla", status: "published", updated_at: "2026-11-20" },
-  { id: 4, title: "Unpublished Essay: Old Towner Dispatches", status: "in_review", updated_at: "2026-11-18" }
-];
+const url = '{SUPABASE_URL}/rest/v1/articlles?select=id,title,slug,status,updated_at&status=eq.published&order=updated_at.desc&limit20';
+renderFeed(await.res.json());
+try {
+  const res = await fetch(url, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY }  });
 
 function renderArticles() {
   const container = document.getElementById("feed-container");
